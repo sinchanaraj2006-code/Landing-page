@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>NEBULA Wear</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family: 'Inter', sans-serif; }
+    body { background:#0e0e11; color:white; overflow-x:hidden; }
+
+    /* Animated gradient background */
+    .bg {
+      position:fixed; inset:0;
+      background:linear-gradient(120deg,#ff0080,#7928ca,#2afadf);
+      animation: gradient 10s ease infinite;
+      z-index:-1;
+    }
+
+    @keyframes gradient {
+      0%{filter:hue-rotate(0deg)}
+      100%{filter:hue-rotate(360deg)}
+    }
+
+    header {
+      height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      backdrop-filter: blur(40px);
+    }
+
+    .hero h1 { font-size:4rem; font-weight:900; }
+    .hero p { margin:20px 0; opacity:0.8; }
+
+    .cta {
+      display:inline-block;
+      padding:15px 40px;
+      border-radius:40px;
+      background:white;
+      color:black;
+      text-decoration:none;
+      font-weight:700;
+      transition:0.3s;
+    }
+
+    .cta:hover { transform:scale(1.1); }
+
+    section {
+      padding:100px 10%;
+      background:#111;
+    }
+
+    .grid {
+      display:grid;
+      grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+      gap:40px;
+    }
+
+    .card {
+      background:#1a1a1f;
+      padding:20px;
+      border-radius:20px;
+      transition:0.4s;
+      overflow:hidden;
+      text-align:center;
+    }
+
+    .card img{
+      width:100%;
+      height:300px;
+      object-fit:cover;
+      border-radius:15px;
+      margin-bottom:15px;
+    }
+
+    .card:hover{ transform:translateY(-10px) scale(1.02); }
+
+    footer{
+      text-align:center;
+      padding:40px;
+      background:black;
+      opacity:0.6;
+    }
+
+    .reveal{opacity:0; transform:translateY(40px); transition:1s;}
+    .reveal.active{opacity:1; transform:none;}
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+
+  <header>
+    <div class="hero">
+      <h1>NEBULA WEAR</h1>
+      <p>Future fashion for the modern soul</p>
+      <a class="cta" href="#shop">Explore Collection</a>
+    </div>
+  </header>
+
+  <section id="shop">
+    <h2 class="reveal">Our Signature Drops</h2><br>
+
+    <div class="grid">
+      <div class="card reveal">
+        <img src="https://images.unsplash.com/photo-1521335629791-ce4aec67dd47">
+        <h3>Quantum Hoodie</h3>
+        <p>Smart urban hoodie.</p>
+      </div>
+
+      <div class="card reveal">
+        <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f">
+        <h3>Void Jacket</h3>
+        <p>Premium street jacket.</p>
+      </div>
+
+      <div class="card reveal">
+        <img src="https://images.unsplash.com/photo-1528701800489-20be0c19f3f0">
+        <h3>Orbit Sneakers</h3>
+        <p>Lightweight sneakers.</p>
+      </div>
+
+      <div class="card reveal">
+        <img src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f">
+        <h3>Neo T-Shirt</h3>
+        <p>Minimal cotton wear.</p>
+      </div>
+
+      <div class="card reveal">
+        <img src="https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb">
+        <h3>Cyber Pants</h3>
+        <p>Modern street trousers.</p>
+      </div>
+
+      <div class="card reveal">
+        <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d">
+        <h3>Nova Collection</h3>
+        <p>Exclusive fashion set.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="reveal">Why NEBULA?</h2><br>
+    <div class="grid">
+      <div class="card reveal">🚀 Futuristic design language</div>
+      <div class="card reveal">🌱 Sustainable materials</div>
+      <div class="card reveal">🧠 AI-powered fitting</div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 NEBULA WEAR — Designed for the future.</p>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    window.addEventListener('scroll', () => {
+      reveals.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if(top < window.innerHeight - 100){
+          el.classList.add('active');
+        }
+      })
+    })
+  </script>
+</body>
+</html>
